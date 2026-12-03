@@ -54,8 +54,13 @@ function showToast(text) {
   }, 2500);
 }
 
+// program image name, e.g. 'Shred 8' -> 'shred-8' (image: images/programs/shred-8.jpg)
+function imageName(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function formatPrice(n) {
-  return n.toLocaleString('sr-RS') + ' RSD';
+  return n.toLocaleString('en-US') + ' RSD';
 }
 
 // ===== PROGRAM FILTERS =====
@@ -67,7 +72,7 @@ const priceRange = document.getElementById('max-price');
 const programsList = document.getElementById('programs-list');
 
 
-const levels = ['Početni', 'Srednji', 'Napredni'];
+const levels = ['Beginner', 'Intermediate', 'Advanced'];
 levels.forEach(level => {
   levelSelect.innerHTML += '<option value="' + level + '">' + level + '</option>';
 });
@@ -107,7 +112,7 @@ function showPrograms() {
   } else if (sort === 'price-desc') {
     list.sort((a, b) => b.price - a.price);
   } else if (sort === 'name') {
-    list.sort((a, b) => a.name.localeCompare(b.name, 'sr'));
+    list.sort((a, b) => a.name.localeCompare(b.name));
   } else if (sort === 'weeks') {
     list.sort((a, b) => a.weeks - b.weeks);
   }
@@ -126,32 +131,35 @@ function showPrograms() {
   const pageList = list.slice((currentPage - 1) * perPage, currentPage * perPage);
 
   if (list.length === 0) {
-    programsList.innerHTML = '<div class="no-results">Nijedan program ne odgovara izabranim filterima.</div>';
+    programsList.innerHTML = '<div class="no-results">No program matches the selected filters.</div>';
   } else {
     programsList.innerHTML = pageList.map(p => `
       <article class="program">
-        <div class="program-top"><i class="fa-solid ${p.icon}"></i></div>
+        <div class="program-top">
+          <i class="fa-solid ${p.icon}"></i>
+          <img class="program-img" src="images/programs/${imageName(p.name)}.jpg" alt="${p.name}" loading="lazy" onerror="this.remove()">
+        </div>
         <div class="program-body">
           <h3>${p.name}</h3>
           <div class="tags">
             <span class="tag">${p.level}</span>
             <span class="tag">${p.goal}</span>
-            <span class="tag">${p.weeks} nedelja</span>
-            <span class="tag">${p.perWeek}x nedeljno</span>
+            <span class="tag">${p.weeks} weeks</span>
+            <span class="tag">${p.perWeek}x per week</span>
           </div>
           <p>${p.desc}</p>
           <div class="program-bottom">
             <span class="price">${formatPrice(p.price)}</span>
-            <button class="btn btn-small add-btn" data-id="${p.id}">Dodaj u korpu</button>
+            <button class="btn btn-small add-btn" data-id="${p.id}">Add to cart</button>
           </div>
         </div>
       </article>
     `).join('');
   }
 
-  document.getElementById('result-count').textContent = 'Pronađeno programa: ' + list.length + ' od ' + programs.length;
+  document.getElementById('result-count').textContent = 'Programs found: ' + list.length + ' of ' + programs.length;
 
-  document.getElementById('page-info').textContent = 'Strana ' + currentPage + ' od ' + totalPages;
+  document.getElementById('page-info').textContent = 'Page ' + currentPage + ' of ' + totalPages;
   document.getElementById('prev-page').disabled = currentPage === 1;
   document.getElementById('next-page').disabled = currentPage === totalPages;
   document.getElementById('pager').style.display = totalPages === 1 ? 'none' : 'flex';
@@ -174,7 +182,7 @@ levelSelect.addEventListener('change', showPrograms);
 goalSelect.addEventListener('change', showPrograms);
 sortSelect.addEventListener('change', showPrograms);
 priceRange.addEventListener('input', () => {
-  document.getElementById('max-price-label').textContent = Number(priceRange.value).toLocaleString('sr-RS');
+  document.getElementById('max-price-label').textContent = Number(priceRange.value).toLocaleString('en-US');
   showPrograms();
 });
 
@@ -184,7 +192,7 @@ document.getElementById('reset-filters').addEventListener('click', () => {
   goalSelect.value = '';
   sortSelect.value = '';
   priceRange.value = 10000;
-  document.getElementById('max-price-label').textContent = '10.000';
+  document.getElementById('max-price-label').textContent = '10,000';
   showPrograms();
 });
 
@@ -204,7 +212,7 @@ function addToCart(id) {
   const item = cart.find(i => i.id === id);
   if (item) {
     if (item.qty >= 5) {
-      showToast('Najviše 5 komada istog programa.');
+      showToast('Maximum 5 of the same program.');
       return;
     }
     item.qty++;
@@ -212,7 +220,7 @@ function addToCart(id) {
     cart.push({ id: id, qty: 1 });
   }
   const program = programs.find(p => p.id === id);
-  showToast('Dodato u korpu: ' + program.name);
+  showToast('Added to cart: ' + program.name);
   showCart();
 }
 
@@ -222,7 +230,7 @@ function showCart() {
   let count = 0;
 
   if (cart.length === 0) {
-    cartItems.innerHTML = '<p>Korpa je prazna. Dodaj program iz sekcije „Programi treninga“.</p>';
+    cartItems.innerHTML = '<p>Your cart is empty. Add a program from the "Training programs" section.</p>';
   } else {
     cartItems.innerHTML = cart.map(item => {
       const p = programs.find(prog => prog.id === item.id);
@@ -232,14 +240,14 @@ function showCart() {
         <div class="cart-item">
           <div>
             <strong>${p.name}</strong>
-            <small>${p.level} | ${p.weeks} nedelja | ${formatPrice(p.price)}</small>
+            <small>${p.level} | ${p.weeks} weeks | ${formatPrice(p.price)}</small>
           </div>
           <div class="qty">
             <button data-action="minus" data-id="${p.id}">-</button>
             <span>${item.qty}</span>
             <button data-action="plus" data-id="${p.id}">+</button>
             <strong>${formatPrice(p.price * item.qty)}</strong>
-            <button class="remove-btn" data-action="remove" data-id="${p.id}" aria-label="Ukloni"><i class="fa-solid fa-trash"></i></button>
+            <button class="remove-btn" data-action="remove" data-id="${p.id}" aria-label="Remove"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `;
@@ -282,15 +290,15 @@ document.getElementById('promo-btn').addEventListener('click', () => {
 
   if (!promoRegex.test(code)) {
     error.style.color = '#d93a4c';
-    error.textContent = 'Kod mora imati slova pa dve cifre, npr. FIT10.';
+    error.textContent = 'The code must be letters followed by two digits, e.g. FIT10.';
   } else if (!promoCodes[code]) {
     error.style.color = '#d93a4c';
-    error.textContent = 'Promo kod ne postoji.';
+    error.textContent = 'This promo code does not exist.';
     discount = 0;
   } else {
     discount = promoCodes[code];
     error.style.color = '#2fa866';
-    error.textContent = 'Kod primenjen, popust ' + discount + '%.';
+    error.textContent = 'Code applied, ' + discount + '% off.';
   }
   showCart();
 });
@@ -317,10 +325,17 @@ trainers.forEach(t => {
   avatar.className = 'avatar';
   avatar.textContent = initials;
 
+  // trainer photo: images/trainers/marko.jpg (if missing, the initials stay)
+  const photo = document.createElement('img');
+  photo.src = 'images/trainers/' + t.name.split(' ')[0].toLowerCase().replace(/[^a-z]/g, '') + '.jpg';
+  photo.alt = t.name;
+  photo.onerror = function () { photo.remove(); };
+  avatar.appendChild(photo);
+
   const name = document.createElement('h3');
   name.textContent = t.name;
   const role = document.createElement('small');
-  role.textContent = t.role + ', ' + t.years + ' godina iskustva';
+  role.textContent = t.role + ', ' + t.years + ' years of experience';
   const desc = document.createElement('p');
   desc.textContent = t.desc;
 
@@ -409,49 +424,49 @@ function setError(input, errorId, message) {
 
 function checkName() {
   const value = fullName.value.trim();
-  if (value === '') return setError(fullName, 'error-name', 'Unesi ime i prezime.');
-  if (!nameRegex.test(value)) return setError(fullName, 'error-name', 'Ime i prezime počinju velikim slovom, npr. Marko Marković.');
+  if (value === '') return setError(fullName, 'error-name', 'Enter your first and last name.');
+  if (!nameRegex.test(value)) return setError(fullName, 'error-name', 'First and last name must start with a capital letter, e.g. Marko Markovic.');
   return setError(fullName, 'error-name', '');
 }
 
 function checkEmail() {
   const value = email.value.trim();
-  if (value === '') return setError(email, 'error-email', 'Unesi email adresu.');
-  if (!emailRegex.test(value)) return setError(email, 'error-email', 'Email nije u ispravnom formatu, npr. ime@primer.rs.');
+  if (value === '') return setError(email, 'error-email', 'Enter your email address.');
+  if (!emailRegex.test(value)) return setError(email, 'error-email', 'Email is not in a valid format, e.g. name@example.com.');
   return setError(email, 'error-email', '');
 }
 
 function checkPhone() {
   const value = phone.value.trim();
-  if (value === '') return setError(phone, 'error-phone', 'Unesi broj telefona.');
-  if (!phoneRegex.test(value)) return setError(phone, 'error-phone', 'Format: 064 123 4567 ili +381 64 123 4567.');
+  if (value === '') return setError(phone, 'error-phone', 'Enter your phone number.');
+  if (!phoneRegex.test(value)) return setError(phone, 'error-phone', 'Format: 064 123 4567 or +381 64 123 4567.');
   return setError(phone, 'error-phone', '');
 }
 
 function checkDate() {
-  if (startDate.value === '') return setError(startDate, 'error-date', 'Izaberi datum početka.');
-  if (startDate.value < todayText) return setError(startDate, 'error-date', 'Datum ne može biti u prošlosti.');
+  if (startDate.value === '') return setError(startDate, 'error-date', 'Choose a start date.');
+  if (startDate.value < todayText) return setError(startDate, 'error-date', 'The date cannot be in the past.');
   return setError(startDate, 'error-date', '');
 }
 
 function checkProgram() {
-  if (programSelect.value === '') return setError(programSelect, 'error-program', 'Izaberi program.');
+  if (programSelect.value === '') return setError(programSelect, 'error-program', 'Choose a program.');
   return setError(programSelect, 'error-program', '');
 }
 
 function checkTime() {
   const chosen = document.querySelector('input[name="time"]:checked');
-  if (!chosen) return setError(null, 'error-time', 'Izaberi termin treninga.');
+  if (!chosen) return setError(null, 'error-time', 'Choose a workout time.');
   return setError(null, 'error-time', '');
 }
 
 function checkNote() {
-  if (!noteRegex.test(note.value)) return setError(note, 'error-note', 'Napomena sadrži nedozvoljene znakove.');
+  if (!noteRegex.test(note.value)) return setError(note, 'error-note', 'The note contains characters that are not allowed.');
   return setError(note, 'error-note', '');
 }
 
 function checkAgree() {
-  if (!agree.checked) return setError(null, 'error-agree', 'Moraš prihvatiti pravila teretane.');
+  if (!agree.checked) return setError(null, 'error-agree', 'You must accept the gym rules.');
   return setError(null, 'error-agree', '');
 }
 
@@ -476,7 +491,7 @@ form.addEventListener('submit', (e) => {
 
   if (results.includes(false)) {
     formMessage.className = 'form-message fail';
-    formMessage.textContent = 'Forma sadrži greške. Ispravi označena polja i pokušaj ponovo';
+    formMessage.textContent = 'The form contains errors. Fix the marked fields and try again.';
     return;
   }
 
@@ -484,14 +499,14 @@ form.addEventListener('submit', (e) => {
   const time = document.querySelector('input[name="time"]:checked').value;
   const extras = [];
   document.querySelectorAll('input[name="extras"]:checked').forEach(c => extras.push(c.value));
-  const date = new Date(startDate.value).toLocaleDateString('sr-RS');
+  const date = new Date(startDate.value).toLocaleDateString('en-GB');
 
   formMessage.className = 'form-message success';
   formMessage.innerHTML = `
-    <strong>Prijava je primljena</strong><br>
-    ${fullName.value.trim()}, upisan/a si na program „${program.name}“ od ${date} (${time})<br>
-    Dodatne usluge: ${extras.length > 0 ? extras.join(', ') : 'nisu izabrane'}<br>
-    Potvrdu šaljemo na ${email.value.trim().replace(/</g, '&lt;')}.
+    <strong>Application received</strong><br>
+    ${fullName.value.trim()}, you are signed up for "${program.name}" starting ${date} (${time})<br>
+    Extras: ${extras.length > 0 ? extras.join(', ') : 'none selected'}<br>
+    We will send a confirmation to ${email.value.trim().replace(/</g, '&lt;')}.
   `;
 
   form.reset();
