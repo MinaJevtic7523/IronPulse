@@ -1,45 +1,45 @@
 const programs = [
-  { id: 1, name: 'Prvi koraci', level: 'Početni', goal: 'Kondicija', weeks: 6, perWeek: 3, price: 3900, icon: 'fa-person-walking', desc: 'Blagi uvod u vežbanje: osnovni pokreti, tehnika i izgradnja navike za one koji tek kreću.' },
-  { id: 2, name: 'Shred 8', level: 'Srednji', goal: 'Mršavljenje', weeks: 8, perWeek: 4, price: 5900, icon: 'fa-fire', desc: 'Kombinacija intervalnog kardija i vežbi sa tegovima za sagorevanje masnoća.' },
-  { id: 3, name: 'Mass Builder', level: 'Srednji', goal: 'Masa', weeks: 12, perWeek: 4, price: 7400, icon: 'fa-dumbbell', desc: 'Podela po mišićnim grupama sa progresivnim opterećenjem za rast mišićne mase.' },
-  { id: 4, name: 'Power 5x5', level: 'Napredni', goal: 'Masa', weeks: 10, perWeek: 5, price: 8900, icon: 'fa-bolt', desc: 'Snaga kroz bazične vežbe: čučanj, mrtvo dizanje, potisak i veslanje.' },
-  { id: 5, name: 'Yoga Flow', level: 'Početni', goal: 'Fleksibilnost', weeks: 6, perWeek: 3, price: 3500, icon: 'fa-spa', desc: 'Jutarnji tokovi pokreta za pokretljivost, disanje i opuštanje leđa.' },
-  { id: 6, name: 'HIIT Express', level: 'Srednji', goal: 'Mršavljenje', weeks: 6, perWeek: 4, price: 4900, icon: 'fa-stopwatch', desc: 'Kratki, intenzivni treninzi od 30 minuta za zauzete ljude.' },
-  { id: 7, name: 'Mobility Pro', level: 'Napredni', goal: 'Fleksibilnost', weeks: 8, perWeek: 4, price: 5200, icon: 'fa-child-reaching', desc: 'Napredni rad na zglobovima i istezanju za sportiste i rekreativce.' },
-  { id: 8, name: 'Cardio Boost', level: 'Početni', goal: 'Kondicija', weeks: 8, perWeek: 3, price: 4200, icon: 'fa-heart-pulse', desc: 'Trčanje, bicikl i veslač: gradimo izdržljivost korak po korak.' },
-  { id: 9, name: 'Athlete 12', level: 'Napredni', goal: 'Kondicija', weeks: 12, perWeek: 6, price: 9900, icon: 'fa-medal', desc: 'Sportski pripremni ciklus sa snagom, brzinom i izdržljivošću u jednom planu.' },
-  { id: 10, name: 'Core Stabilnost', level: 'Početni', goal: 'Fleksibilnost', weeks: 6, perWeek: 3, price: 3300, icon: 'fa-child-reaching', desc: 'Vežbe za stabilnost trupa i zdrave leđa, bez opreme i bez velikog opterećenja.' },
-  { id: 11, name: 'Running Start', level: 'Početni', goal: 'Kondicija', weeks: 8, perWeek: 3, price: 4500, icon: 'fa-person-running', desc: 'Od prvih 10 minuta lagano do 5 kilometara trčanja bez zaustavljanja.' },
-  { id: 12, name: 'Fat Burn Lite', level: 'Početni', goal: 'Mršavljenje', weeks: 6, perWeek: 3, price: 4100, icon: 'fa-leaf', desc: 'Blaži program za mršavljenje: brzi hod, kardio mašine i osnovne vežbe snage.' },
-  { id: 13, name: 'Bodyweight Basics', level: 'Početni', goal: 'Masa', weeks: 8, perWeek: 3, price: 3700, icon: 'fa-hand-fist', desc: 'Sklekovi, zgibovi i čučnjevi sa sopstvenom težinom kao temelj za rast snage.' },
-  { id: 14, name: 'Spin & Sweat', level: 'Srednji', goal: 'Kondicija', weeks: 6, perWeek: 4, price: 4800, icon: 'fa-person-biking', desc: 'Grupni spinning treninzi uz muziku, za bolju izdržljivost i sagorevanje kalorija.' },
-  { id: 15, name: 'Aqua Fit', level: 'Srednji', goal: 'Fleksibilnost', weeks: 8, perWeek: 3, price: 5100, icon: 'fa-person-swimming', desc: 'Vežbanje u vodi koje štiti zglobove, a razvija pokretljivost i izdržljivost.' },
-  { id: 16, name: 'Strength Split', level: 'Srednji', goal: 'Masa', weeks: 10, perWeek: 4, price: 6900, icon: 'fa-weight-hanging', desc: 'Četvorodnevna podela gornjeg i donjeg dela tela za stabilan rast snage.' },
-  { id: 17, name: 'Trail Challenge', level: 'Napredni', goal: 'Kondicija', weeks: 10, perWeek: 5, price: 8200, icon: 'fa-mountain', desc: 'Priprema za planinske trke: uzbrdice, intervali i duge trčeće ture.' },
-  { id: 18, name: 'Cut & Define', level: 'Napredni', goal: 'Mršavljenje', weeks: 12, perWeek: 5, price: 9400, icon: 'fa-apple-whole', desc: 'Definicija mišića uz kontrolisan kalorijski deficit i plan ishrane.' }
+  { id: 1, name: 'First Steps', level: 'Beginner', goal: 'Fitness', weeks: 6, perWeek: 3, price: 3900, icon: 'fa-person-walking', desc: 'A gentle introduction to exercise: basic movements, technique and building a habit for those just starting out.' },
+  { id: 2, name: 'Shred 8', level: 'Intermediate', goal: 'Weight loss', weeks: 8, perWeek: 4, price: 5900, icon: 'fa-fire', desc: 'A mix of interval cardio and weight training to burn body fat.' },
+  { id: 3, name: 'Mass Builder', level: 'Intermediate', goal: 'Muscle', weeks: 12, perWeek: 4, price: 7400, icon: 'fa-dumbbell', desc: 'Muscle-group split with progressive overload for building muscle mass.' },
+  { id: 4, name: 'Power 5x5', level: 'Advanced', goal: 'Muscle', weeks: 10, perWeek: 5, price: 8900, icon: 'fa-bolt', desc: 'Strength through the basic lifts: squat, deadlift, press and row.' },
+  { id: 5, name: 'Yoga Flow', level: 'Beginner', goal: 'Flexibility', weeks: 6, perWeek: 3, price: 3500, icon: 'fa-spa', desc: 'Morning flows for mobility, breathing and relaxing the back.' },
+  { id: 6, name: 'HIIT Express', level: 'Intermediate', goal: 'Weight loss', weeks: 6, perWeek: 4, price: 4900, icon: 'fa-stopwatch', desc: 'Short, intense 30-minute workouts for busy people.' },
+  { id: 7, name: 'Mobility Pro', level: 'Advanced', goal: 'Flexibility', weeks: 8, perWeek: 4, price: 5200, icon: 'fa-child-reaching', desc: 'Advanced joint work and stretching for athletes and recreational lifters.' },
+  { id: 8, name: 'Cardio Boost', level: 'Beginner', goal: 'Fitness', weeks: 8, perWeek: 3, price: 4200, icon: 'fa-heart-pulse', desc: 'Running, cycling and rowing: we build endurance step by step.' },
+  { id: 9, name: 'Athlete 12', level: 'Advanced', goal: 'Fitness', weeks: 12, perWeek: 6, price: 9900, icon: 'fa-medal', desc: 'A sports preparation cycle with strength, speed and endurance in one plan.' },
+  { id: 10, name: 'Core Stability', level: 'Beginner', goal: 'Flexibility', weeks: 6, perWeek: 3, price: 3300, icon: 'fa-child-reaching', desc: 'Exercises for core stability and a healthy back, no equipment and no heavy load.' },
+  { id: 11, name: 'Running Start', level: 'Beginner', goal: 'Fitness', weeks: 8, perWeek: 3, price: 4500, icon: 'fa-person-running', desc: 'From your first easy 10 minutes to 5 kilometres of non-stop running.' },
+  { id: 12, name: 'Fat Burn Lite', level: 'Beginner', goal: 'Weight loss', weeks: 6, perWeek: 3, price: 4100, icon: 'fa-leaf', desc: 'A gentler weight loss program: brisk walking, cardio machines and basic strength work.' },
+  { id: 13, name: 'Bodyweight Basics', level: 'Beginner', goal: 'Muscle', weeks: 8, perWeek: 3, price: 3700, icon: 'fa-hand-fist', desc: 'Push-ups, pull-ups and squats with your own weight as the foundation for strength.' },
+  { id: 14, name: 'Spin & Sweat', level: 'Intermediate', goal: 'Fitness', weeks: 6, perWeek: 4, price: 4800, icon: 'fa-person-biking', desc: 'Group spinning classes with music for better endurance and calorie burn.' },
+  { id: 15, name: 'Aqua Fit', level: 'Intermediate', goal: 'Flexibility', weeks: 8, perWeek: 3, price: 5100, icon: 'fa-person-swimming', desc: 'Water workouts that protect your joints while improving mobility and endurance.' },
+  { id: 16, name: 'Strength Split', level: 'Intermediate', goal: 'Muscle', weeks: 10, perWeek: 4, price: 6900, icon: 'fa-weight-hanging', desc: 'A four-day upper and lower body split for steady strength gains.' },
+  { id: 17, name: 'Trail Challenge', level: 'Advanced', goal: 'Fitness', weeks: 10, perWeek: 5, price: 8200, icon: 'fa-mountain', desc: 'Preparation for trail races: hill repeats, intervals and long runs.' },
+  { id: 18, name: 'Cut & Define', level: 'Advanced', goal: 'Weight loss', weeks: 12, perWeek: 5, price: 9400, icon: 'fa-apple-whole', desc: 'Muscle definition with a controlled calorie deficit and a nutrition plan.' }
 ];
 
 
 const trainers = [
-  { name: 'Marko Petrović', role: 'Trener snage', years: 9, desc: 'Specijalista za trening snage i oporavak posle povreda.' },
-  { name: 'Jelena Stanković', role: 'Instruktor yoge', years: 7, desc: 'Vodi grupne časove yoge i individualni rad na pokretljivosti.' },
-  { name: 'Nikola Ilić', role: 'Kondicioni trener', years: 6, desc: 'HIIT, trčanje i priprema za rekreativna takmičenja.' },
-  { name: 'Ana Marković', role: 'Nutricionista', years: 8, desc: 'Sastavlja planove ishrane prilagođene ciljevima članova.' }
+  { name: 'Marko Petrović', role: 'Strength coach', years: 9, desc: 'Specialist in strength training and recovery after injuries.' },
+  { name: 'Jelena Stanković', role: 'Yoga instructor', years: 7, desc: 'Leads group yoga classes and one-on-one mobility work.' },
+  { name: 'Nikola Ilić', role: 'Conditioning coach', years: 6, desc: 'HIIT, running and preparation for recreational competitions.' },
+  { name: 'Ana Marković', role: 'Nutritionist', years: 8, desc: 'Creates meal plans tailored to the goals of our members.' }
 ];
 
 
 const reviews = [
-  { name: 'Stefan M.', stars: 5, text: 'Za dva meseca sam skinuo osam kilograma uz program Shred 8. Treneri prate napredak iz nedelje u nedelju.' },
-  { name: 'Milica J.', stars: 5, text: 'Yoga Flow mi je rešio probleme sa leđima od sedenja u kancelariji. Atmosfera je prijatna.' },
-  { name: 'Dušan R.', stars: 4, text: 'Mass Builder je dobro struktuiran, a oprema je uvek u odličnom stanju.' }
+  { name: 'Stefan M.', stars: 5, text: 'I lost eight kilos in two months with the Shred 8 program. The trainers track your progress week by week.' },
+  { name: 'Milica J.', stars: 5, text: 'Yoga Flow fixed the back problems I got from sitting in an office. The atmosphere is really pleasant.' },
+  { name: 'Dušan R.', stars: 4, text: 'Mass Builder is well structured, and the equipment is always in excellent condition.' }
 ];
 
 const faq = [
-  { q: 'Da li moram da imam iskustva u vežbanju?', a: 'Ne. Programi označeni nivoom „Početni“ pravljeni su za ljude koji prvi put ulaze u teretanu, a trener prikazuje svaku vežbu.' },
-  { q: 'Koliko traje jedan trening?', a: 'Većina treninga traje između 45 i 60 minuta, a HIIT Express traje 30 minuta.' },
-  { q: 'Mogu li da otkažem članarinu?', a: 'Da, program možeš da otkažeš najkasnije 48 sati pre prvog treninga, bez ikakvih troškova.' },
-  { q: 'Kako funkcioniše promo kod?', a: 'U korpi unesi kod FIT10 za popust od 10% ili STUDENT15 za popust od 15% ako si student.' },
-  { q: 'Gde se nalazi teretana i kada radi?', a: 'Nalazimo se u Beogradu, na Novom Beogradu. Radno vreme je od 06:00 do 23:00 svakog dana.' }
+  { q: 'Do I need any workout experience?', a: 'No. Programs marked "Beginner" are made for people entering a gym for the first time, and a trainer demonstrates every exercise.' },
+  { q: 'How long is one workout?', a: 'Most workouts last between 45 and 60 minutes, and HIIT Express lasts 30 minutes.' },
+  { q: 'Can I cancel my membership?', a: 'Yes, you can cancel a program up to 48 hours before the first workout, at no cost.' },
+  { q: 'How does the promo code work?', a: 'Enter the code FIT10 in the cart for a 10% discount, or STUDENT15 for 15% off if you are a student.' },
+  { q: 'Where is the gym and when is it open?', a: 'We are in Belgrade, in New Belgrade. We are open every day from 06:00 to 23:00.' }
 ];
 
 const promoCodes = { FIT10: 10, STUDENT15: 15 };
